@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Isa Middleman Agency</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:     #0D1B2A;
+      --navy-mid: #152333;
+      --gold:     #C9A84C;
+      --gold-lt:  #DFC07A;
+      --cream:    #FAF7F2;
+      --off-white:#F5F0E8;
+      --slate:    #4A5568;
+      --muted:    #8A95A3;
+      --white:    #FFFFFF;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--cream);
+      color: var(--navy);
+      overflow-x: hidden;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.2rem 5%;
+      background: rgba(13, 27, 42, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(201,168,76,0.15);
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.03em;
+    }
+
+    .nav-logo span { color: var(--white); font-weight: 400; font-style: italic; }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: rgba(255,255,255,0.75);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--gold); }
+
+    .nav-cta {
+      background: var(--gold);
+      color: var(--navy) !important;
+      padding: 0.5rem 1.2rem;
+      border-radius: 2px;
+      font-weight: 600 !important;
+      transition: background 0.2s !important;
+    }
+
+    .nav-cta:hover { background: var(--gold-lt) !important; color: var(--navy) !important; }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--gold);
+      border-radius: 2px;
+      transition: all 0.3s;
+    }
+
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: var(--navy);
+      z-index: 99;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2.5rem;
+    }
+
+    .mobile-menu.open { display: flex; }
+
+    .mobile-menu a {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      color: var(--white);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .mobile-menu a:hover { color: var(--gold); }
+
+    .close-btn {
+      position: absolute;
+      top: 1.4rem; right: 5%;
+      font-size: 2rem;
+      color: var(--gold);
+      cursor: pointer;
+      background: none;
+      border: none;
+      line-height: 1;
+    }
+
+    /* ─── HERO ─── */
+    #hero {
+      min-height: 100vh;
+      background: var(--navy);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 10rem 6% 6rem 8%;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      display: inline-block;
+      width: 28px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .hero-headline {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 4.5vw, 4rem);
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--white);
+      margin-bottom: 1.6rem;
+    }
+
+    .hero-headline em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .hero-sub {
+      font-size: 0.95rem;
+      line-height: 1.8;
+      color: rgba(255,255,255,0.6);
+      max-width: 400px;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: var(--navy);
+      padding: 0.85rem 2rem;
+      border-radius: 2px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .btn-primary:hover { background: var(--gold-lt); transform: translateY(-1px); }
+
+    .btn-outline {
+      border: 1px solid rgba(255,255,255,0.3);
+      color: var(--white);
+      padding: 0.85rem 2rem;
+      border-radius: 2px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+    .hero-stats {
+      margin-top: 3.5rem;
+      display: flex;
+      gap: 2.5rem;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 2rem;
+    }
+
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.45);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-top: 0.3rem;
+    }
+
+    .hero-right {
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Diagonal divider */
+    .hero-right::before {
+      content: '';
+      position: absolute;
+      top: 0; left: -60px; bottom: 0;
+      width: 120px;
+      background: var(--navy);
+      transform: skewX(-4deg);
+      z-index: 1;
+    }
+
+    .hero-right-bg {
+      width: 100%;
+      height: 100%;
+      background:
+        linear-gradient(160deg, rgba(13,27,42,0.6) 0%, rgba(201,168,76,0.12) 100%),
+        url('https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=900&q=80') center/cover no-repeat;
+    }
+
+    .hero-badge {
+      position: absolute;
+      bottom: 2.5rem;
+      right: 2rem;
+      z-index: 2;
+      background: rgba(13,27,42,0.85);
+      border: 1px solid rgba(201,168,76,0.3);
+      padding: 1rem 1.4rem;
+      backdrop-filter: blur(8px);
+      border-radius: 4px;
+    }
+
+    .hero-badge p {
+      font-size: 0.72rem;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+
+    .hero-badge span {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      color: var(--white);
+      font-style: italic;
+    }
+
+    /* ─── MARQUEE ─── */
+    .marquee-bar {
+      background: var(--gold);
+      padding: 0.7rem 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .marquee-track {
+      display: inline-block;
+      animation: marquee 22s linear infinite;
+    }
+
+    .marquee-track span {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--navy);
+      margin: 0 2rem;
+    }
+
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* ─── SECTIONS SHARED ─── */
+    section { padding: 6rem 8%; }
+
+    .section-eyebrow {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .section-eyebrow::before {
+      content: '';
+      display: inline-block;
+      width: 24px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--navy);
+      margin-bottom: 1.2rem;
+    }
+
+    .section-title em { font-style: italic; color: var(--gold); }
+
+    /* ─── ABOUT ─── */
+    #about {
+      background: var(--off-white);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .about-img-wrap {
+      position: relative;
+    }
+
+    .about-img {
+      width: 100%;
+      aspect-ratio: 4/5;
+      object-fit: cover;
+      border-radius: 2px;
+      display: block;
+    }
+
+    .about-accent-box {
+      position: absolute;
+      bottom: -1.5rem;
+      right: -1.5rem;
+      background: var(--gold);
+      padding: 1.4rem 1.8rem;
+      border-radius: 2px;
+    }
+
+    .about-accent-box p {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1;
+    }
+
+    .about-accent-box span {
+      font-size: 0.72rem;
+      color: var(--navy-mid);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-weight: 600;
+    }
+
+    .about-body {
+      font-size: 0.95rem;
+      line-height: 1.85;
+      color: var(--slate);
+      margin-bottom: 1.4rem;
+    }
+
+    .about-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 1.8rem;
+    }
+
+    .pill {
+      padding: 0.45rem 1rem;
+      border: 1px solid rgba(13,27,42,0.2);
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--navy);
+      letter-spacing: 0.04em;
+    }
+
+    /* ─── SERVICES ─── */
+    #services {
+      background: var(--navy);
+    }
+
+    #services .section-title { color: var(--white); }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5px;
+      margin-top: 3.5rem;
+      background: rgba(201,168,76,0.15);
+    }
+
+    .service-card {
+      background: var(--navy-mid);
+      padding: 2.5rem 2rem;
+      transition: background 0.25s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 0; height: 2px;
+      background: var(--gold);
+      transition: width 0.3s;
+    }
+
+    .service-card:hover { background: #1a2d42; }
+    .service-card:hover::after { width: 100%; }
+
+    .service-icon {
+      font-size: 1.8rem;
+      margin-bottom: 1.2rem;
+      display: block;
+    }
+
+    .service-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 0.8rem;
+    }
+
+    .service-desc {
+      font-size: 0.87rem;
+      line-height: 1.75;
+      color: rgba(255,255,255,0.5);
+    }
+
+    .service-num {
+      position: absolute;
+      top: 1.5rem; right: 1.5rem;
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: rgba(201,168,76,0.08);
+      line-height: 1;
+    }
+
+    /* ─── WHY US ─── */
+    #why {
+      background: var(--cream);
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .why-sticky {
+      position: sticky;
+      top: 6rem;
+    }
+
+    .why-body {
+      font-size: 0.95rem;
+      line-height: 1.85;
+      color: var(--slate);
+      margin-bottom: 2rem;
+    }
+
+    .why-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .why-item {
+      display: grid;
+      grid-template-columns: 2.5rem 1fr;
+      gap: 1.2rem;
+      align-items: start;
+      padding: 1.5rem;
+      background: var(--white);
+      border-radius: 3px;
+      border-left: 3px solid transparent;
+      transition: border-color 0.25s, transform 0.25s;
+    }
+
+    .why-item:hover {
+      border-left-color: var(--gold);
+      transform: translateX(4px);
+    }
+
+    .why-icon {
+      width: 2.5rem;
+      height: 2.5rem;
+      background: linear-gradient(135deg, rgba(201,168,76,0.15), rgba(201,168,76,0.05));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .why-item-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 0.4rem;
+    }
+
+    .why-item-desc {
+      font-size: 0.85rem;
+      line-height: 1.7;
+      color: var(--slate);
+    }
+
+    /* ─── CONTACT ─── */
+    #contact {
+      background: var(--navy);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #contact::before {
+      content: '';
+      position: absolute;
+      top: -80px; right: -80px;
+      width: 320px; height: 320px;
+      background: radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .contact-inner {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    #contact .section-title { color: var(--white); }
+
+    .contact-info-list {
+      margin-top: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.8rem;
+    }
+
+    .contact-info-item {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+
+    .contact-info-icon {
+      width: 2.2rem;
+      height: 2.2rem;
+      background: rgba(201,168,76,0.1);
+      border: 1px solid rgba(201,168,76,0.2);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    .contact-info-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 0.2rem;
+    }
+
+    .contact-info-value {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.7);
+    }
+
+    /* Form */
+    .contact-form {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(201,168,76,0.15);
+      padding: 2.5rem;
+      border-radius: 4px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.2rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: rgba(255,255,255,0.5);
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      padding: 0.85rem 1rem;
+      border-radius: 2px;
+      color: var(--white);
+      font-size: 0.9rem;
+      font-family: 'Inter', sans-serif;
+      transition: border-color 0.2s;
+      outline: none;
+      -webkit-appearance: none;
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: rgba(255,255,255,0.25); }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus { border-color: var(--gold); }
+
+    .form-group select option { background: var(--navy); color: var(--white); }
+
+    .form-group textarea { resize: vertical; min-height: 110px; }
+
+    .form-submit {
+      width: 100%;
+      background: var(--gold);
+      color: var(--navy);
+      border: none;
+      padding: 1rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border-radius: 2px;
+      transition: background 0.2s, transform 0.2s;
+      margin-top: 0.5rem;
+    }
+
+    .form-submit:hover { background: var(--gold-lt); transform: translateY(-1px); }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: #07111b;
+      padding: 2rem 8%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .footer-copy {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.3);
+    }
+
+    .footer-socials {
+      display: flex;
+      gap: 1.2rem;
+    }
+
+    .footer-socials a {
+      width: 2rem;
+      height: 2rem;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.4);
+      font-size: 0.75rem;
+      text-decoration: none;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .footer-socials a:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 1024px) {
+      #hero { grid-template-columns: 1fr; }
+      .hero-left { padding: 8rem 6% 4rem; }
+      .hero-right { display: none; }
+      #about { grid-template-columns: 1fr; }
+      .about-img-wrap { max-width: 500px; }
+      .services-grid { grid-template-columns: 1fr 1fr; }
+      #why { grid-template-columns: 1fr; gap: 3rem; }
+      .why-sticky { position: static; }
+      .contact-inner { grid-template-columns: 1fr; gap: 3rem; }
+    }
+
+    @media (max-width: 768px) {
+      section { padding: 4rem 5%; }
+      nav { padding: 1.1rem 5%; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .services-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .hero-stats { gap: 1.5rem; }
+      footer { flex-direction: column; align-items: flex-start; gap: 0.8rem; }
+    }
+
+    @media (max-width: 480px) {
+      .hero-headline { font-size: 2rem; }
+      .about-accent-box { bottom: -1rem; right: -0.5rem; }
+      .contact-form { padding: 1.5rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .marquee-track { animation: none; }
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">Isa <span>Middleman</span> Agency</div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#why">Why Us</a></li>
+      <li><a href="#contact" class="nav-cta">Work With Us</a></li>
+    </ul>
+    <div class="hamburger" onclick="openMenu()" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu">
+    <button class="close-btn" onclick="closeMenu()" aria-label="Close menu">✕</button>
+    <a href="#about"    onclick="closeMenu()">About</a>
+    <a href="#services" onclick="closeMenu()">Services</a>
+    <a href="#why"      onclick="closeMenu()">Why Us</a>
+    <a href="#contact"  onclick="closeMenu()">Contact</a>
+  </div>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-left">
+      <p class="hero-eyebrow">Influencer Marketing Agency</p>
+      <h1 class="hero-headline">
+        We connect<br/><em>authentic voices</em><br/>to the right audiences.
+      </h1>
+      <p class="hero-sub">
+        Specialising in modest menswear and oud fragrance — we bridge premium brands with culturally-aligned influencers across the UK, UAE, USA, and Southeast Asia.
+      </p>
+      <div class="hero-btns">
+        <a href="#contact" class="btn-primary">Start a Campaign</a>
+        <a href="#services" class="btn-outline">Our Services</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="stat-num">4+</div>
+          <div class="stat-label">Global Markets</div>
+        </div>
+        <div>
+          <div class="stat-num">200+</div>
+          <div class="stat-label">Vetted Creators</div>
+        </div>
+        <div>
+          <div class="stat-num">100%</div>
+          <div class="stat-label">Niche Focus</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-right-bg"></div>
+      <div class="hero-badge">
+        <p>Specialising in</p>
+        <span>Modest Menswear &amp; Oud Fragrances</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-bar" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Modest Menswear</span>
+      <span>·</span>
+      <span>Oud Fragrance</span>
+      <span>·</span>
+      <span>UK Market</span>
+      <span>·</span>
+      <span>UAE &amp; Gulf</span>
+      <span>·</span>
+      <span>Southeast Asia</span>
+      <span>·</span>
+      <span>USA</span>
+      <span>·</span>
+      <span>Micro Influencers</span>
+      <span>·</span>
+      <span>Campaign Strategy</span>
+      <span>·</span>
+      <span>Modest Menswear</span>
+      <span>·</span>
+      <span>Oud Fragrance</span>
+      <span>·</span>
+      <span>UK Market</span>
+      <span>·</span>
+      <span>UAE &amp; Gulf</span>
+      <span>·</span>
+      <span>Southeast Asia</span>
+      <span>·</span>
+      <span>USA</span>
+      <span>·</span>
+      <span>Micro Influencers</span>
+      <span>·</span>
+      <span>Campaign Strategy</span>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-img-wrap">
+      <img
+        class="about-img"
+        src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=700&q=80"
+        alt="Professionals in a meeting"
+      />
+      <div class="about-accent-box">
+        <p>SA</p>
+        <span>Based · Global Reach</span>
+      </div>
+    </div>
+    <div>
+      <p class="section-eyebrow">Who We Are</p>
+      <h2 class="section-title">More than a middleman — <em>a cultural bridge.</em></h2>
+      <p class="about-body">
+        Isa Middleman Agency was built for brands that understand that authenticity can't be faked. We exist in a niche most agencies overlook: the global Muslim consumer market — a $3.2 trillion economy with underserved storytelling needs.
+      </p>
+      <p class="about-body">
+        Operating from South Africa with a global talent roster, we match brands in modest menswear and oud fragrance with the right micro-influencers — creators whose audiences trust them deeply, not just follow them casually.
+      </p>
+      <div class="about-pills">
+        <span class="pill">🌍 South Africa Based</span>
+        <span class="pill">🕌 Culture-First Approach</span>
+        <span class="pill">📲 Micro-Influencer Focus</span>
+        <span class="pill">💷 GBP · USD · AED</span>
+        <span class="pill">🌐 4 Target Markets</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <p class="section-eyebrow" style="color:var(--gold);">What We Do</p>
+    <h2 class="section-title" style="color:var(--white);">Services built for <em>real results</em></h2>
+
+    <div class="services-grid">
+      <div class="service-card">
+        <span class="service-num">01</span>
+        <span class="service-icon">🔍</span>
+        <div class="service-name">Influencer Discovery &amp; Vetting</div>
+        <p class="service-desc">We hand-pick creators who genuinely live in your niche — not just anyone with a following. Every influencer is vetted for audience authenticity, engagement quality, and cultural alignment.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-num">02</span>
+        <span class="service-icon">📋</span>
+        <div class="service-name">Campaign Strategy &amp; Planning</div>
+        <p class="service-desc">From concept to calendar, we build campaigns with clear goals, content briefs, posting schedules, and KPIs that tie back to real business outcomes — not just vanity metrics.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-num">03</span>
+        <span class="service-icon">🤝</span>
+        <div class="service-name">Brand–Creator Matchmaking</div>
+        <p class="service-desc">We don't spray and pray. We curate 3–8 highly relevant creators per campaign, negotiate rates, manage contracts, and ensure your brand is represented with integrity.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-num">04</span>
+        <span class="service-icon">📊</span>
+        <div class="service-name">Campaign Reporting &amp; Insights</div>
+        <p class="service-desc">Post-campaign, you receive a clean report covering reach, engagement, conversions, and audience demographics — plus honest recommendations for the next one.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-num">05</span>
+        <span class="service-icon">🌐</span>
+        <div class="service-name">Multi-Market Activation</div>
+        <p class="service-desc">We coordinate creators across the UK, Gulf region, Southeast Asia, and USA simultaneously — localising messaging while keeping your brand identity consistent globally.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-num">06</span>
+        <span class="service-icon">💬</span>
+        <div class="service-name">Content Brief Consulting</div>
+        <p class="service-desc">Struggling to brief creators effectively? We write content briefs that give influencers creative freedom while protecting your brand guidelines — resulting in better, more natural content.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section id="why">
+    <div class="why-sticky">
+      <p class="section-eyebrow">Why Choose Us</p>
+      <h2 class="section-title">The advantage of working with <em>insiders.</em></h2>
+      <p class="why-body">
+        Most influencer agencies treat modest fashion and Islamic lifestyle content as a subcategory. For us, it's the whole focus — which means we know this space better than anyone.
+      </p>
+      <p class="why-body">
+        You're not getting a generic playbook. You're getting a partner who understands the culture, the nuance, and the creators who move within it.
+      </p>
+    </div>
+    <div class="why-list">
+      <div class="why-item">
+        <div class="why-icon">🎯</div>
+        <div>
+          <div class="why-item-title">Deep Niche Expertise</div>
+          <p class="why-item-desc">We live in the modest fashion and oud fragrance world. We know who the credible voices are, who's growing, and who their audiences actually listen to — before the algorithms catch on.</p>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="why-icon">💰</div>
+        <div>
+          <div class="why-item-title">Cost-Effective Micro Strategy</div>
+          <p class="why-item-desc">Micro-influencers (5K–100K) deliver 60% higher engagement rates than mega-influencers at a fraction of the cost. We specialise in building rosters that punch above their weight.</p>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="why-icon">🌍</div>
+        <div>
+          <div class="why-item-title">Cross-Border Infrastructure</div>
+          <p class="why-item-desc">We handle cross-border payments, contracts, and compliance across 4+ regions — so you don't have to navigate international creator payments yourself.</p>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="why-icon">🕌</div>
+        <div>
+          <div class="why-item-title">Cultural Sensitivity Built-In</div>
+          <p class="why-item-desc">Every brief, every campaign, and every piece of content is reviewed through a cultural lens. We ensure your brand is never misrepresented in sensitive or high-trust communities.</p>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="why-icon">📑</div>
+        <div>
+          <div class="why-item-title">Transparent, Clean Process</div>
+          <p class="why-item-desc">Clear proposals, structured invoicing with 50% upfront, milestone-based delivery, and honest post-campaign reports. No surprises, no fluff.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="contact-inner">
+      <div>
+        <p class="section-eyebrow">Get In Touch</p>
+        <h2 class="section-title">Ready to launch your next campaign?</h2>
+        <p style="font-size:0.92rem;line-height:1.8;color:rgba(255,255,255,0.55);margin-bottom:2rem;">
+          Whether you're a modest menswear brand looking for UK influencers, or an oud house wanting to penetrate Southeast Asian markets — we'd love to hear from you.
+        </p>
+        <div class="contact-info-list">
+          <div class="contact-info-item">
+            <div class="contact-info-icon">📧</div>
+            <div>
+              <div class="contact-info-label">Email</div>
+              <div class="contact-info-value">hello@isamiddlemanagency.com</div>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-icon">📍</div>
+            <div>
+              <div class="contact-info-label">Based In</div>
+              <div class="contact-info-value">Cape Town, South Africa — serving clients globally</div>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-icon">🌐</div>
+            <div>
+              <div class="contact-info-label">Markets Served</div>
+              <div class="contact-info-value">UK · UAE &amp; Gulf · USA · Southeast Asia</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fname">First Name</label>
+            <input id="fname" type="text" placeholder="Yusuf" />
+          </div>
+          <div class="form-group">
+            <label for="lname">Last Name</label>
+            <input id="lname" type="text" placeholder="Al-Rashid" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input id="email" type="email" placeholder="you@yourbrand.com" />
+        </div>
+        <div class="form-group">
+          <label for="brand">Brand / Company</label>
+          <input id="brand" type="text" placeholder="Your brand name" />
+        </div>
+        <div class="form-group">
+          <label for="interest">I'm interested in…</label>
+          <select id="interest">
+            <option value="" disabled selected>Select a service</option>
+            <option>Influencer Discovery &amp; Vetting</option>
+            <option>Campaign Strategy &amp; Planning</option>
+            <option>Brand–Creator Matchmaking</option>
+            <option>Multi-Market Activation</option>
+            <option>Campaign Reporting</option>
+            <option>Something else</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="message">Tell us about your campaign</label>
+          <textarea id="message" placeholder="What are you selling, which market, what's your goal…"></textarea>
+        </div>
+        <button class="form-submit" onclick="handleSubmit()">Send Enquiry →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">Isa Middleman Agency</div>
+    <div class="footer-copy">© 2026 Isa Middleman Agency. All rights reserved.</div>
+    <div class="footer-socials">
+      <a href="#" aria-label="Instagram">IG</a>
+      <a href="#" aria-label="LinkedIn">in</a>
+      <a href="#" aria-label="TikTok">TK</a>
+    </div>
+  </footer>
+
+  <script>
+    function openMenu() {
+      document.getElementById('mobileMenu').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeMenu() {
+      document.getElementById('mobileMenu').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function handleSubmit() {
+      const btn = document.querySelector('.form-submit');
+      btn.textContent = '✓ Sent! We\'ll be in touch.';
+      btn.style.background = '#2d6a4f';
+      btn.style.color = '#fff';
+      btn.disabled = true;
+    }
+
+    // Smooth nav highlight on scroll
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-links a');
+
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(s => {
+        if (window.scrollY >= s.offsetTop - 120) current = s.id;
+      });
+      navLinks.forEach(a => {
+        a.style.color = a.getAttribute('href') === '#' + current
+          ? 'var(--gold)'
+          : '';
+      });
+    });
+  </script>
+</body>
+</html>
